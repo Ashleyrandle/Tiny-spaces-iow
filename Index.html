@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TinySpaces IOW — Smart Living, Modern Design</title>
+<meta name="description" content="Premium, space-saving products for tiny homes, vans and studio living.">
+<link rel="icon" href="https://fav.farm/🧩">
+<style>
+:root{
+  --bg:#0f1317; --panel:#141a20; --ink:#e9f2ff; --muted:#b5c5dc; --line:rgba(255,255,255,.08);
+  --accent:#4fd1a5; --accent-ink:#07241b; --shadow:0 12px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+.nav{position:sticky;top:0;background:rgba(15,19,23,.8);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+.nav .wrap{display:flex;align-items:center;gap:18px}
+.brand{font-weight:800;letter-spacing:.2px}
+.menu{margin-left:auto;display:flex;gap:16px}
+.hero{
+  border-bottom:1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(79,209,165,.12), transparent),
+    url('https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+}
+.hero__inner{padding:72px 20px}
+.hero h1{font-size:38px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0 0 16px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;border-radius:10px;padding:10px 14px}
+h2{margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:12px 0 28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.thumb{aspect-ratio:4/3;background-size:cover;background-position:center}
+.p{padding:14px}
+.title{font-weight:700;margin:4px 0 8px}
+.mini{color:var(--muted);font-size:12px;margin-bottom:8px}
+.price{font-weight:900}
+.buy{display:block;text-align:center;margin-top:12px;background:var(--accent);color:var(--accent-ink);font-weight:800;padding:10px;border-radius:8px}
+.footer{border-top:1px solid var(--line);margin-top:24px}
+.about{border-top:1px solid var(--line);padding-top:6px}
+.badge{font-size:11px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);display:inline-block;margin-left:6px}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">TinySpaces IOW</div>
+    <nav class="menu">
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero__inner">
+    <h1>Smart Living for Small Spaces</h1>
+    <p>Beautiful, functional gear for tiny homes, vans and studio living.</p>
+    <a class="btn" href="#products">Shop best sellers</a>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="products">
+    <h2>Featured Products <span class="badge">Fast ship options</span></h2>
+    <div class="grid" id="grid"></div>
+    <p class="mini">“Buy Now” opens the supplier page in a new tab. Your listed price includes your profit.</p>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About TinySpaces</h2>
+    <p>We curate compact, multi-use products built to last — perfect for maximising space without compromising style.</p>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <p>Questions? <a href="mailto:sales@tinyspacesiow.com">sales@tinyspacesiow.com</a></p>
+    <p>© <span id="y"></span> TinySpaces IOW</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+
+const PRODUCTS = [
+  {name:"Roll-Up Over-Sink Drying Rack", price:19.99, img:"https://images.unsplash.com/photo-1582582621958-92a9722a6f1e?q=80&w=1200&auto=format&fit=crop", blurb:"Stainless steel, heat-resistant. Ideal for tiny kitchens.", link:"https://www.aliexpress.com/wholesale?SearchText=roll+up+sink+drying+rack+stainless"},
+  {name:"Magnetic Spice Tins (6-pack)", price:16.99, img:"https://images.unsplash.com/photo-1526312426976-593c2d0b57df?q=80&w=1200&auto=format&fit=crop", blurb:"Store spices on the fridge to free cupboards.", link:"https://www.aliexpress.com/wholesale?SearchText=magnetic+spice+tins+set"},
+  {name:"12V PIR LED Strip Light (1m)", price:17.99, img:"https://images.unsplash.com/photo-1604014237303-3c2b9b9b2b10?q=80&w=1200&auto=format&fit=crop", blurb:"Motion-activated lighting for lockers & cabinets.", link:"https://www.aliexpress.com/wholesale?SearchText=12v+pir+led+strip+motion+sensor"},
+  {name:"Collapsible Travel Kettle", price:34.99, img:"https://images.unsplash.com/photo-1560985162-6ef1b4d2c5a6?q=80&w=1200&auto=format&fit=crop", blurb:"Silicone body folds flat. UK plug options.", link:"https://www.aliexpress.com/wholesale?SearchText=collapsible+electric+kettle+uk+plug"},
+  {name:"Under-Shelf Hanging Basket", price:15.99, img:"https://images.unsplash.com/photo-1526318472351-c75fcf070305?q=80&w=1200&auto=format&fit=crop", blurb:"Instant extra storage. No tools needed.", link:"https://www.aliexpress.com/wholesale?SearchText=under+shelf+basket+wire"},
+  {name:"Fold-Down Wall Desk", price:89.99, img:"https://images.unsplash.com/photo-1616594039964-ae6e1bd9e2da?q=80&w=1200&auto=format&fit=crop", blurb:"Work desk that disappears when not in use.", link:"https://www.aliexpress.com/wholesale?SearchText=folding+wall+desk+table"},
+  {name:"Adjustable Laptop Stand", price:24.99, img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1200&auto=format&fit=crop", blurb:"Ergonomic angle, folds flat. Great for small desks.", link:"https://www.aliexpress.com/wholesale?SearchText=aluminum+laptop+stand+adjustable"},
+  {name:"Wireless Charging LED Desk Lamp", price:34.99, img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=1200&auto=format&fit=crop", blurb:"Dimmable LED + Qi charger keeps desks clear.", link:"https://www.aliexpress.com/wholesale?SearchText=wireless+charging+desk+lamp"},
+  {name:"Vacuum Storage Bags (8-pack)", price:22.99, img:"https://images.unsplash.com/photo-1582582429416-2e1f10fba3b4?q=80&w=1200&auto=format&fit=crop", blurb:"Reduce bulky bedding & clothes by up to 80%.", link:"https://www.aliexpress.com/wholesale?SearchText=vacuum+storage+bags+set"},
+  {name:"Slim Rolling Cart (3-tier)", price:29.99, img:"https://images.unsplash.com/photo-1556910096-6f5e72db6800?q=80&w=1200&auto=format&fit=crop", blurb:"Slides between appliances for hidden storage.", link:"https://www.aliexpress.com/wholesale?SearchText=slim+rolling+cart+3+tier"},
+  {name:"Compact Portable Blender", price:24.99, img:"https://images.unsplash.com/photo-1542444459-db63c9f0d7a0?q=80&w=1200&auto=format&fit=crop", blurb:"USB-C rechargeable. Smoothies on the go.", link:"https://www.aliexpress.com/wholesale?SearchText=portable+blender+usb+c"},
+  {name:"Over-Sink Dish Rack", price:34.99, img:"https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop", blurb:"Drying + storage that frees counter space.", link:"https://www.aliexpress.com/wholesale?SearchText=over+sink+dish+rack"}
+];
+
+function render(){
+  const grid = document.getElementById('grid');
+  PRODUCTS.forEach(p=>{
+    const el = document.createElement('article');
+    el.className='card';
+    el.innerHTML = `
+      <div class="thumb" style="background-image:url('${p.img}')"></div>
+      <div class="p">
+        <div class="title">${p.name}</div>
+        <div class="mini">${p.blurb||''}</div>
+        <div class="price">£${Number(p.price).toFixed(2)}</div>
+        <a class="buy" href="${p.link}" target="_blank" rel="noopener">Buy Now</a>
+      </div>`;
+    grid.appendChild(el);
+  });
+}
+render();
+</script>
+</body>
+</html>
